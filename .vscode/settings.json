@@ -1,0 +1,15 @@
+{
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.patterns": {
+    // shows *.feature.cs files as nested items
+    "*.feature": "${capture}.feature.cs"
+  },
+  "cucumber.features": [
+    "behaviours/**/*.feature",
+    "backend/*Specifications*/**/*.feature"
+  ],
+  "cucumber.glue": [
+    "backend/**/*.Specs*/**/*.cs",
+    "backend/**/*.Specifications*/**/*.cs"
+  ]
+}

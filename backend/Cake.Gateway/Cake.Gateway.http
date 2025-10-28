@@ -1,0 +1,6 @@
+@Cake.Gateway_HostAddress = http://localhost:5030
+
+GET {{Cake.Gateway_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
