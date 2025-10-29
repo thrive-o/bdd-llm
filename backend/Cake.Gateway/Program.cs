@@ -1,12 +1,14 @@
+using Cake.Gateway.Models;
+using Cake.Order.Ports;
+using Cake.Order.Repositories;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+builder.Services.AddSingleton<IOrderProjection, OrderProjection>();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
@@ -14,28 +16,52 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-var summaries = new[]
+/// <summary>
+/// Recupera la lista degli ordini per l'utente corrente
+/// </summary>
+/// <returns>Lista di ordini</returns>
+app.MapGet("/v1/orders", async (IOrderProjection projection, string? userId) =>
 {
-    "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-};
+    if (string.IsNullOrEmpty(userId))
+    {
+        return Results.BadRequest("UserId è richiesto");
+    }
 
-app.MapGet("/weatherforecast", () =>
-{
-    var forecast =  Enumerable.Range(1, 5).Select(index =>
-        new WeatherForecast
-        (
-            DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-            Random.Shared.Next(-20, 55),
-            summaries[Random.Shared.Next(summaries.Length)]
-        ))
-        .ToArray();
-    return forecast;
+    var orders = await projection.GetUserOrdersAsync(userId);
+    var response = orders.Select(o => new OrderResponse
+    {
+        OrderNumber = o.OrderNumber,
+        Date = o.Date,
+        TotalAmount = o.TotalAmount
+    });
+
+    return Results.Ok(response);
 })
-.WithName("GetWeatherForecast");
+.WithName("GetOrders")
+.WithTags("Orders")
+.Produces<IEnumerable<OrderResponse>>(200)
+.Produces(400);
+
+/// <summary>
+/// Recupera tutti gli ordini del sistema (solo admin)
+/// </summary>
+/// <returns>Lista di tutti gli ordini con informazioni admin</returns>
+app.MapGet("/v1/orders/admin", async (IOrderProjection projection) =>
+{
+    var orders = await projection.GetAllOrdersAsync();
+    var response = orders.Select(o => new AdminOrderResponse
+    {
+        OrderNumber = o.OrderNumber,
+        UserId = o.UserId,
+        Date = o.Date,
+        TotalAmount = o.TotalAmount
+    });
+
+    return Results.Ok(response);
+})
+.WithName("GetAllOrders")
+.WithTags("Orders")
+.Produces<IEnumerable<AdminOrderResponse>>(200);
 
 app.Run();
 
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-{
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-}

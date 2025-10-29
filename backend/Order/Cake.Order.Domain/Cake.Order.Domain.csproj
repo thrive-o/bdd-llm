@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="../Cake.Order.Ports/Cake.Order.Ports.csproj" />
+  </ItemGroup>
+
 </Project>

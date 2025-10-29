@@ -10,4 +10,9 @@
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.10" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="../Order/Cake.Order.Ports/Cake.Order.Ports.csproj" />
+    <ProjectReference Include="../Order/Cake.Order.Repositories/Cake.Order.Repositories.csproj" />
+  </ItemGroup>
+
 </Project>
