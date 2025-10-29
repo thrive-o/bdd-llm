@@ -16,3 +16,7 @@ applyTo: "**/*.cs"
 12. always write error messages in Italian.
 13. always ensure that code changes are backward compatible unless explicitly stated otherwise.
 14. always use async/await for asynchronous operations to improve performance and responsiveness.
+15. always use the CQRS pattern: write with the [Domain]Repo and read with the [Domain]Projection.
+16. always use MongoDB for read models and projections.
+17. always execute direct call to the [Domanin]Projection only within the Web API Controllers layer.
+18. always use direct calls to the [Domain]Repo only within the Domain Service.
