@@ -6,7 +6,7 @@ applyTo: "**/*.cs"
 2. follow C# coding conventions and best practices, including proper naming conventions, code organization, and commenting.
 3. always follow SOLID principles and ensure code is maintainable and testable.
 4. never use FluentAssertions for assertions; use NUnit assertions instead.
-5. always generate triple-slash documentation comments for Web API controllers and their DTOs.
+5. always generate triple-slash documentation comments for Web API controllers and their DTOs, to be used as OpenAPI documentation.
 6. always prefer Fluent API style when working with validation libraries like FluentValidation.
 7. always follow the structure Web API Controllers > Ports > Domain > Repositories when implementing features.
 8. always use event-driven architecture principles when designing systems, ensuring that components communicate through events rather than direct calls.

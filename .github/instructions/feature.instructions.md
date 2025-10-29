@@ -12,3 +12,4 @@ applyTo: "backend/**/*.feature"
 5. use a developer-friendly language that is easy to understand for both technical and non-technical stakeholders.
 6. always use Domain Commands and Domain Events when describing actions and outcomes in scenarios.
 7. always use the CQRS pattern: write with the [Domain]Repo and read with the [Domain]Projection.
+8. always put the step definition in `[FeatureName]Steps` class.
